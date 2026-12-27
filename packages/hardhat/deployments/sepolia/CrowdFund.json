@@ -1,0 +1,338 @@
+{
+  "_format": "hh3-artifact-1",
+  "contractName": "CrowdFund",
+  "sourceName": "contracts/CrowdFund.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "fundingRecipientAddress",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyCompleted",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "FundingClosed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOpenToWithdraw",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "deadline",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "currentTimestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "TooEarly",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "WithdrawTransferFailed",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "contributor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Contribution",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "total",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "funded",
+          "type": "bool"
+        }
+      ],
+      "name": "Executed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "contributor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Withdrawal",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "balances",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "contribute",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "deadline",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "execute",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "funded",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "fundingRecipient",
+      "outputs": [
+        {
+          "internalType": "contract FundingRecipient",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "openToWithdraw",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "recoverContribution",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "threshold",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "timeLeft",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "withdraw",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "stateMutability": "payable",
+      "type": "receive"
+    }
+  ],
+  "bytecode": "0x60c060405234801561000f575f80fd5b50604051610a0f380380610a0f83398101604081905261002e91610069565b6001600160a01b03811660805262aa36a7461461004c57601e610051565b620151805b6100609062ffffff1642610096565b60a052506100bb565b5f60208284031215610079575f80fd5b81516001600160a01b038116811461008f575f80fd5b9392505050565b808201808211156100b557634e487b7160e01b5f52601160045260245ffd5b92915050565b60805160a0516108ee6101215f395f818161015e015281816102c40152818161036d0152818161039d01528181610530015261056501525f818160e801528181610226015281816103c801528181610492015281816105f701526106ad01526108ee5ff3fe60806040526004361061009d575f3560e01c806342cde4e81161006257806342cde4e81461019457806361461954146101af578063763418a7146101c3578063795cd1af146101eb578063d7bb99ba146101ff578063f3a504f214610207575f80fd5b80631300a6d1146100b05780631bb534ba146100d757806327e235e31461012257806329dcb0cf1461014d5780633ccfd60b14610180575f80fd5b366100ac576100aa610224565b005b5f80fd5b3480156100bb575f80fd5b506100c461036a565b6040519081526020015b60405180910390f35b3480156100e2575f80fd5b5061010a7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100ce565b34801561012d575f80fd5b506100c461013c36600461082c565b60016020525f908152604090205481565b348015610158575f80fd5b506100c47f000000000000000000000000000000000000000000000000000000000000000081565b34801561018b575f80fd5b506100aa6103c6565b34801561019f575f80fd5b506100c4670de0b6b3a764000081565b3480156101ba575f80fd5b506100aa610490565b3480156101ce575f80fd5b505f546101db9060ff1681565b60405190151581526020016100ce565b3480156101f6575f80fd5b506100aa6106ab565b6100aa610224565b348015610212575f80fd5b505f546101db90610100900460ff1681565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa158015610280573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906102a49190610859565b156102c25760405163195332a560e01b815260040160405180910390fd5b7f0000000000000000000000000000000000000000000000000000000000000000421015806102f257505f5460ff165b1561031057604051633cfa131360e21b815260040160405180910390fd5b335f908152600160205260408120805434929061032e90849061088c565b909155505060405134815233907f4d154d4aae216bed6d0926db77c00df2b57c6b5ba4eee05775de20facede3a7b9060200160405180910390a2565b5f7f0000000000000000000000000000000000000000000000000000000000000000421061039757505f90565b6103c1427f00000000000000000000000000000000000000000000000000000000000000006108a5565b905090565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa158015610422573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906104469190610859565b156104645760405163195332a560e01b815260040160405180910390fd5b5f5460ff166104865760405163a6b765a760e01b815260040160405180910390fd5b61048e61075b565b565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa1580156104ec573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906105109190610859565b1561052e5760405163195332a560e01b815260040160405180910390fd5b7f000000000000000000000000000000000000000000000000000000000000000042101561059c5760405163e58369d160e01b81527f000000000000000000000000000000000000000000000000000000000000000060048201524260248201526044015b60405180910390fd5b5f5460ff16156105bf57604051633cfa131360e21b815260040160405180910390fd5b47670de0b6b3a76400008110610657575f805461ff0019166101001781556040805163522e117760e01b815290516001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000169263522e11779285926004808301939282900301818588803b15801561063b575f80fd5b505af115801561064d573d5f803e3d5ffd5b5050505050610664565b5f805460ff191660011790555b5f546040805183815261010090920460ff16151560208301527ffa9788a6b2f6e96ab2d85a5b4ed3668e72b91e06c5eec6b3e87afd95fe536863910160405180910390a150565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa158015610707573d5f803e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061072b9190610859565b158061073d57505f54610100900460ff165b156104865760405163a6b765a760e01b815260040160405180910390fd5b335f90815260016020526040812054908190036107755750565b335f818152600160205260408082208290555190919083908381818185875af1925050503d805f81146107c3576040519150601f19603f3d011682016040523d82523d5f602084013e6107c8565b606091505b50509050806107f35760405163dd2c9e2f60e01b815233600482015260248101839052604401610593565b60405182815233907f7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b659060200160405180910390a25050565b5f6020828403121561083c575f80fd5b81356001600160a01b0381168114610852575f80fd5b9392505050565b5f60208284031215610869575f80fd5b81518015158114610852575f80fd5b634e487b7160e01b5f52601160045260245ffd5b8082018082111561089f5761089f610878565b92915050565b8181038181111561089f5761089f61087856fea26469706673582212204449cbadb1f2d1de37e75725a7d6571ee22818c43bf22bfca2655001e7ff07ab64736f6c63430008140033",
+  "deployedBytecode": "0x60806040526004361061009d575f3560e01c806342cde4e81161006257806342cde4e81461019457806361461954146101af578063763418a7146101c3578063795cd1af146101eb578063d7bb99ba146101ff578063f3a504f214610207575f80fd5b80631300a6d1146100b05780631bb534ba146100d757806327e235e31461012257806329dcb0cf1461014d5780633ccfd60b14610180575f80fd5b366100ac576100aa610224565b005b5f80fd5b3480156100bb575f80fd5b506100c461036a565b6040519081526020015b60405180910390f35b3480156100e2575f80fd5b5061010a7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100ce565b34801561012d575f80fd5b506100c461013c36600461082c565b60016020525f908152604090205481565b348015610158575f80fd5b506100c47f000000000000000000000000000000000000000000000000000000000000000081565b34801561018b575f80fd5b506100aa6103c6565b34801561019f575f80fd5b506100c4670de0b6b3a764000081565b3480156101ba575f80fd5b506100aa610490565b3480156101ce575f80fd5b505f546101db9060ff1681565b60405190151581526020016100ce565b3480156101f6575f80fd5b506100aa6106ab565b6100aa610224565b348015610212575f80fd5b505f546101db90610100900460ff1681565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa158015610280573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906102a49190610859565b156102c25760405163195332a560e01b815260040160405180910390fd5b7f0000000000000000000000000000000000000000000000000000000000000000421015806102f257505f5460ff165b1561031057604051633cfa131360e21b815260040160405180910390fd5b335f908152600160205260408120805434929061032e90849061088c565b909155505060405134815233907f4d154d4aae216bed6d0926db77c00df2b57c6b5ba4eee05775de20facede3a7b9060200160405180910390a2565b5f7f0000000000000000000000000000000000000000000000000000000000000000421061039757505f90565b6103c1427f00000000000000000000000000000000000000000000000000000000000000006108a5565b905090565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa158015610422573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906104469190610859565b156104645760405163195332a560e01b815260040160405180910390fd5b5f5460ff166104865760405163a6b765a760e01b815260040160405180910390fd5b61048e61075b565b565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa1580156104ec573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906105109190610859565b1561052e5760405163195332a560e01b815260040160405180910390fd5b7f000000000000000000000000000000000000000000000000000000000000000042101561059c5760405163e58369d160e01b81527f000000000000000000000000000000000000000000000000000000000000000060048201524260248201526044015b60405180910390fd5b5f5460ff16156105bf57604051633cfa131360e21b815260040160405180910390fd5b47670de0b6b3a76400008110610657575f805461ff0019166101001781556040805163522e117760e01b815290516001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000169263522e11779285926004808301939282900301818588803b15801561063b575f80fd5b505af115801561064d573d5f803e3d5ffd5b5050505050610664565b5f805460ff191660011790555b5f546040805183815261010090920460ff16151560208301527ffa9788a6b2f6e96ab2d85a5b4ed3668e72b91e06c5eec6b3e87afd95fe536863910160405180910390a150565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316639d9a7fe96040518163ffffffff1660e01b8152600401602060405180830381865afa158015610707573d5f803e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061072b9190610859565b158061073d57505f54610100900460ff165b156104865760405163a6b765a760e01b815260040160405180910390fd5b335f90815260016020526040812054908190036107755750565b335f818152600160205260408082208290555190919083908381818185875af1925050503d805f81146107c3576040519150601f19603f3d011682016040523d82523d5f602084013e6107c8565b606091505b50509050806107f35760405163dd2c9e2f60e01b815233600482015260248101839052604401610593565b60405182815233907f7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b659060200160405180910390a25050565b5f6020828403121561083c575f80fd5b81356001600160a01b0381168114610852575f80fd5b9392505050565b5f60208284031215610869575f80fd5b81518015158114610852575f80fd5b634e487b7160e01b5f52601160045260245ffd5b8082018082111561089f5761089f610878565b92915050565b8181038181111561089f5761089f61087856fea26469706673582212204449cbadb1f2d1de37e75725a7d6571ee22818c43bf22bfca2655001e7ff07ab64736f6c63430008140033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {
+    "23": [
+      {
+        "length": 32,
+        "start": 232
+      },
+      {
+        "length": 32,
+        "start": 550
+      },
+      {
+        "length": 32,
+        "start": 968
+      },
+      {
+        "length": 32,
+        "start": 1170
+      },
+      {
+        "length": 32,
+        "start": 1527
+      },
+      {
+        "length": 32,
+        "start": 1709
+      }
+    ],
+    "29": [
+      {
+        "length": 32,
+        "start": 350
+      },
+      {
+        "length": 32,
+        "start": 708
+      },
+      {
+        "length": 32,
+        "start": 877
+      },
+      {
+        "length": 32,
+        "start": 925
+      },
+      {
+        "length": 32,
+        "start": 1328
+      },
+      {
+        "length": 32,
+        "start": 1381
+      }
+    ]
+  },
+  "inputSourceName": "project/contracts/CrowdFund.sol",
+  "buildInfoId": "solc-0_8_20-deba7ba4f3d2c62bd5e1e0d38a85e1077c5cb5c1",
+  "address": "0x035CfBaA0B3D2F342AE1a8b16CEDdD752473379E",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"fundingRecipientAddress\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyCompleted\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"FundingClosed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotOpenToWithdraw\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"currentTimestamp\",\"type\":\"uint256\"}],\"name\":\"TooEarly\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"WithdrawTransferFailed\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"contributor\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Contribution\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"total\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"funded\",\"type\":\"bool\"}],\"name\":\"Executed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"contributor\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Withdrawal\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"balances\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"contribute\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"deadline\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"execute\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"funded\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"fundingRecipient\",\"outputs\":[{\"internalType\":\"contract FundingRecipient\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"openToWithdraw\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"recoverContribution\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"threshold\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"timeLeft\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"withdraw\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project/contracts/CrowdFund.sol\":\"CrowdFund\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"project/contracts/CrowdFund.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity 0.8.20;\\n\\nimport \\\"./FundingRecipient.sol\\\";\\n\\ncontract CrowdFund {\\n    error NotOpenToWithdraw();\\n    error WithdrawTransferFailed(address to, uint256 amount);\\n    error TooEarly(uint256 deadline, uint256 currentTimestamp);\\n    error AlreadyCompleted();\\n    error FundingClosed();\\n\\n    FundingRecipient public immutable fundingRecipient;\\n    bool public openToWithdraw;\\n    bool public funded;\\n    uint256 public immutable deadline;\\n    uint256 public constant threshold = 1 ether;\\n    mapping(address => uint256) public balances;\\n\\n    event Contribution(address indexed contributor, uint256 amount);\\n    event Withdrawal(address indexed contributor, uint256 amount);\\n    event Executed(uint256 total, bool funded);\\n\\n    constructor(address fundingRecipientAddress) {\\n        fundingRecipient = FundingRecipient(fundingRecipientAddress);\\n        deadline = block.timestamp + (block.chainid == 11155111 ? 1 days : 30 seconds);\\n    }\\n\\n    modifier notCompleted() {\\n        if (fundingRecipient.completed()) revert AlreadyCompleted();\\n        _;\\n    }\\n\\n    function contribute() public payable notCompleted {\\n        if (block.timestamp >= deadline || openToWithdraw) revert FundingClosed();\\n        balances[msg.sender] += msg.value;\\n        emit Contribution(msg.sender, msg.value);\\n    }\\n\\n    receive() external payable {\\n        contribute();\\n    }\\n\\n    function execute() public notCompleted {\\n        if (block.timestamp < deadline) revert TooEarly(deadline, block.timestamp);\\n        if (openToWithdraw) revert FundingClosed();\\n\\n        uint256 total = address(this).balance;\\n        if (total >= threshold) {\\n            funded = true;\\n            fundingRecipient.complete{value: total}();\\n        } else {\\n            openToWithdraw = true;\\n        }\\n        emit Executed(total, funded);\\n    }\\n\\n    function withdraw() public notCompleted {\\n        if (!openToWithdraw) revert NotOpenToWithdraw();\\n        _refund();\\n    }\\n\\n    // The unchanged recipient also allows complete() calls from third parties.\\n    // If it closed independently, this campaign still holds the contributions.\\n    function recoverContribution() external {\\n        if (!fundingRecipient.completed() || funded) revert NotOpenToWithdraw();\\n        _refund();\\n    }\\n\\n    function _refund() private {\\n        uint256 amount = balances[msg.sender];\\n        if (amount == 0) return;\\n\\n        balances[msg.sender] = 0;\\n        (bool sent, ) = payable(msg.sender).call{value: amount}(\\\"\\\");\\n        if (!sent) revert WithdrawTransferFailed(msg.sender, amount);\\n        emit Withdrawal(msg.sender, amount);\\n    }\\n\\n    function timeLeft() public view returns (uint256) {\\n        return block.timestamp < deadline ? deadline - block.timestamp : 0;\\n    }\\n}\\r\\n\",\"keccak256\":\"0xb890f0388253367496fe09760d4890e0c6020ea215ec7ef986fb9c6c6402a949\",\"license\":\"MIT\"},\"project/contracts/FundingRecipient.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\npragma solidity 0.8.20; // Do not change the solidity version as it negatively impacts submission grading\\r\\n\\r\\ncontract FundingRecipient {\\r\\n    bool public completed;\\r\\n\\r\\n    function complete() public payable {\\r\\n        completed = true;\\r\\n    }\\r\\n}\\r\\n\",\"keccak256\":\"0x6a1fe15a5076ea8f4015c4ecf31aaae6a9fadc3c79a56a5aafc6d332cd2d358b\",\"license\":\"MIT\"}},\"version\":1}",
+  "transaction": {
+    "hash": "0x5b0eb9c951d42a3f8bfae1c5891fa1c9e325c0fa3b8302d6022701af5cba3e41",
+    "from": "0x4ee28d5FA906B46A30BBB53c9770E2F849Ba09E5",
+    "nonce": 4,
+    "origin": "0x4ee28d5FA906B46A30BBB53c9770E2F849Ba09E5"
+  },
+  "receipt": {
+    "_type": "TransactionReceipt",
+    "blockHash": "0x2cce2c880e04a893ccb8fefc2cc2e756f682e1ab82170d8767d4f2291380bf92",
+    "blockNumber": 12424523,
+    "contractAddress": "0x035CfBaA0B3D2F342AE1a8b16CEDdD752473379E",
+    "cumulativeGasUsed": "3743227",
+    "from": "0x4ee28d5FA906B46A30BBB53c9770E2F849Ba09E5",
+    "gasPrice": "1500012523",
+    "blobGasUsed": null,
+    "blobGasPrice": null,
+    "gasUsed": "3743227",
+    "hash": "0x5b0eb9c951d42a3f8bfae1c5891fa1c9e325c0fa3b8302d6022701af5cba3e41",
+    "index": 0,
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "status": 1,
+    "to": null
+  },
+  "argsData": "0x0000000000000000000000007c7a44275adb89753d102976cbf8ff53713803d2"
+}

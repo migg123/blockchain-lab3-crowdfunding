@@ -371,5 +371,71 @@ describe("🚩 Challenge: 📣 Crowdfunding App", function () {
         expect(newBalance).to.equal(startingBalance + amount);
       });
     });
+
+    describe("Campaign boundaries", function () {
+      beforeEach(async function () {
+        await deployContracts();
+      });
+
+      async function expire() {
+        await provider.request({
+          method: "evm_setNextBlockTimestamp",
+          params: [Number(await crowdFundContract.deadline())],
+        });
+      }
+
+      it("closes at the deadline and settles only once", async function () {
+        const [alice, bob] = await ethers.getSigners();
+        const share = ethers.parseEther("0.5");
+        await crowdFundContract.connect(alice).contribute({ value: share });
+        await bob.sendTransaction({ to: await crowdFundContract.getAddress(), value: share });
+        await expire();
+        await crowdFundContract.connect(bob).execute();
+        expect(await crowdFundContract.timeLeft()).to.equal(0n);
+        expect(await crowdFundContract.funded()).to.equal(true);
+        expect(await ethers.provider.getBalance(await fundingRecipient.getAddress())).to.equal(share * 2n);
+        await expect(crowdFundContract.execute()).to.be.revertedWithCustomError(crowdFundContract, "AlreadyCompleted");
+        await expect(crowdFundContract.withdraw()).to.be.revertedWithCustomError(crowdFundContract, "AlreadyCompleted");
+        await expect(crowdFundContract.recoverContribution()).to.be.revertedWithCustomError(
+          crowdFundContract,
+          "NotOpenToWithdraw",
+        );
+        await expect(
+          alice.sendTransaction({ to: await crowdFundContract.getAddress(), value: 1n }),
+        ).to.be.revertedWithCustomError(crowdFundContract, "AlreadyCompleted");
+      });
+
+      it("rejects late contributions and keeps each refund separate", async function () {
+        const [alice, bob] = await ethers.getSigners();
+        await crowdFundContract.connect(alice).contribute({ value: 3n });
+        await crowdFundContract.connect(bob).contribute({ value: 7n });
+        await expire();
+        await expect(crowdFundContract.contribute({ value: 1n })).to.be.revertedWithCustomError(
+          crowdFundContract,
+          "FundingClosed",
+        );
+        await crowdFundContract.execute();
+        await expect(crowdFundContract.execute()).to.be.revertedWithCustomError(crowdFundContract, "FundingClosed");
+        await crowdFundContract.connect(alice).withdraw();
+        await crowdFundContract.connect(alice).withdraw();
+        expect(await ethers.provider.getBalance(await crowdFundContract.getAddress())).to.equal(7n);
+        await crowdFundContract.connect(bob).withdraw();
+        expect(await ethers.provider.getBalance(await crowdFundContract.getAddress())).to.equal(0n);
+      });
+
+      it("returns deposits when a third party completes the recipient directly", async function () {
+        const [alice, bob] = await ethers.getSigners();
+        await crowdFundContract.connect(alice).contribute({ value: 11n });
+        await fundingRecipient.connect(bob).complete();
+        await expect(crowdFundContract.contribute({ value: 1n })).to.be.revertedWithCustomError(
+          crowdFundContract,
+          "AlreadyCompleted",
+        );
+        await expect(crowdFundContract.connect(alice).recoverContribution())
+          .to.emit(crowdFundContract, "Withdrawal")
+          .withArgs(alice.address, 11n);
+        expect(await crowdFundContract.balances(alice.address)).to.equal(0n);
+      });
+    });
   });
 });

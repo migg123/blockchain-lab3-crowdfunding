@@ -37,7 +37,7 @@ const ContributionsPage: NextPage = () => {
           <tbody>
             {!contributionEvents || contributionEvents.length === 0 ? (
               <tr>
-                <td colSpan={3} className="text-center">
+                <td colSpan={2} className="text-center">
                   No events found
                 </td>
               </tr>
@@ -46,9 +46,9 @@ const ContributionsPage: NextPage = () => {
                 return (
                   <tr key={index}>
                     <td>
-                      <Address address={event.args?.[0]} />
+                      <Address address={event.args?.contributor} />
                     </td>
-                    <td>{formatEther(event.args?.[1] || 0n)} ETH</td>
+                    <td>{formatEther(event.args?.amount || 0n)} ETH</td>
                   </tr>
                 );
               })
